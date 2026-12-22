@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Cellular automaton | Darius Varvas</title>
+<style>
+:root{--ui:system-ui,sans-serif;--mono:ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:auto;width:min(100% - 36px,680px);background:#0a111c;color:#d6e5ec;font:17px/1.58 var(--ui);padding:36px 0}
+header,footer{font:14px/1.5 var(--mono);color:#90aabd}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+header a,footer a{color:#9bf4d6;text-decoration:none}
+header a:hover,footer a:hover{text-decoration:underline}
+.tag{font:15px var(--mono);color:#90efcb;margin:38px 0 8px}
+h1{font-size:clamp(30px,6vw,48px);letter-spacing:-.04em;line-height:1.2;margin:0;color:#fff}
+figure{margin:22px 0}
+figcaption{font-size:15px;color:#b2c9da;padding:12px 0 6px}
+svg{width:100%;display:block;height:auto}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #ffce7f;outline-offset:3px}
+footer{border-top:1px solid #29445a;margin-top:34px;padding-top:20px}
+.demo p,.demo small{margin:8px 0 10px}.demo small{display:block;color:#b4c9d8;font-size:15px}
+#rollCanvas{max-width:100%;display:block;margin:12px auto}
+.demo,.mathControl{border:1px solid #335270;padding:15px 17px;margin:20px 0;background:#122842;color:#eff9fa;font:15px/1.5 var(--ui)}
+.demo strong{display:block;margin-bottom:10px}.demo label,.mathControl label{display:block;margin-block:7px}
+.demo button,.mathControl button,.demo select{border:1px solid #60809a;border-radius:5px;padding:7px 11px;background:#1e3a54;color:white;font:600 14px/1.3 var(--ui);margin:3px 6px 3px 0}
+.demo button:hover,.mathControl button:hover,.demo button[aria-pressed=true]{background:#9cf7d9;color:#0a1f35}
+.demo [aria-live],.demo output{display:block;color:#9af2d9;margin-top:12px;font-variant-numeric:tabular-nums}.demo input[type=text]{background:#0a172d;color:white;font:16px var(--mono);padding:9px 12px;border-radius:6px;border:1px solid #3a607b;max-width:100%}
+.mathControl{margin:0;padding-block:10px}.mathControl label{font:16px var(--mono);color:#dbfff5}
+.demo input[type=range],.mathControl input{width:100%;accent-color:#72e8be;min-height:26px;cursor:ew-resize}
+#colony{display:block;max-width:100%;margin:12px auto;background:#071a2b;touch-action:none;cursor:crosshair}
+</style></head>
+<body>
+<header><a href="https://dariusvarvas.com/#work">Darius Varvas ↗</a><span>Cellular automaton</span></header>
+<main><section id="life"><p class="tag">Discrete mathematics · 20 × 20 grid</p><h1>Cellular automaton</h1><p class="lede">I implemented Conway’s Game of Life on a 20 × 20 grid and seeded it with 100 live cells.</p><figure class="plate"><svg viewBox="0 0 480 214" role="img" aria-label="Cellular automaton illustration" xmlns="http://www.w3.org/2000/svg" style="font-family:Arial,sans-serif"><rect width="480" height="214" fill="#f4f8f8"/><rect x="26.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="26.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="26.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="26.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="26.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="49.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="49.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="49.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#0d7768"/><rect x="49.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="49.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="72.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="72.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="72.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#0d7768"/><rect x="72.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="72.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="95.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="95.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="95.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#0d7768"/><rect x="95.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="95.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="118.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="118.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="118.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="118.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="118.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><text x="82" y="181" fill="#1c3447" text-anchor="middle" font-size="15" font-weight="600">Step 0</text><path d="M147.0 97.0L174.0 97.0" stroke="#0d7768" stroke-width="3"/><path d="M167.0 90.0L174.0 97.0" stroke="#0d7768" stroke-width="3"/><path d="M167.0 104.0L174.0 97.0" stroke="#0d7768" stroke-width="3"/><rect x="183.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="183.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="183.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="183.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="183.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="206.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="206.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="206.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="206.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="206.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="229.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="229.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#0d7768"/><rect x="229.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#0d7768"/><rect x="229.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#0d7768"/><rect x="229.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="252.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="252.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="252.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="252.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="252.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="275.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="275.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="275.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="275.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="275.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><text x="239" y="181" fill="#1c3447" text-anchor="middle" font-size="15" font-weight="600">Step 1</text><path d="M304.0 97.0L331.0 97.0" stroke="#0d7768" stroke-width="3"/><path d="M324.0 90.0L331.0 97.0" stroke="#0d7768" stroke-width="3"/><path d="M324.0 104.0L331.0 97.0" stroke="#0d7768" stroke-width="3"/><rect x="340.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="340.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="340.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="340.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="340.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="363.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="363.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="363.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#0d7768"/><rect x="363.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="363.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="386.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="386.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="386.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#0d7768"/><rect x="386.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="386.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="409.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="409.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="409.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#0d7768"/><rect x="409.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="409.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="432.0" y="41.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="432.0" y="64.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="432.0" y="87.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="432.0" y="110.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><rect x="432.0" y="133.0" width="21.0" height="21.0" rx="2" fill="#dae5e8"/><text x="396" y="181" fill="#1c3447" text-anchor="middle" font-size="15" font-weight="600">Step 2</text></svg><figcaption><strong>Fig. 1.</strong> A three-cell oscillator returns to its original orientation after two steps. Only a small region of the grid is shown.</figcaption></figure><p>One grid stores the current cells while a second receives the next generation. This keeps an early update from changing the neighbor counts of cells still waiting to be processed.</p></section></main>
+<footer>Interactive edition · Runs offline without dependencies</footer>
+<script>
+(function() {
+'use strict';
+const $=id=>document.getElementById(id),all=(sel)=>Array.from(document.querySelectorAll(sel));
+const PI=Math.PI,T=PI*2,{sin,cos,abs,floor,ceil,round,min,max,hypot,atan2,sqrt,exp}=Math;
+const clamp=(v,a=0,b=1)=>max(a,min(v,b)),mix=(a,b,f)=>a+(b-a)*f,ease=t=>t*t*(3-2*t);
+let seed=623516;function rnd(n=1){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296*n}
+function ctx(id,w,h){let c=typeof id==='string'?$(id):id||document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d');g.imageSmoothingEnabled=false;return g}
+function box(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(round(x),round(y),round(w),round(h))}
+
+let lifeTimer=0;
+function stopDemo(){clearInterval(lifeTimer);lifeTimer=0;if($('stepRun'))$('stepRun').textContent=generation>=lifeLimit?'Replay':'Run'}
+function demo(id,title,html){
+ let d=document.createElement('div');d.className='demo';d.innerHTML='<strong>'+title+'</strong>'+html+'<output id="'+id+'Out" aria-live="polite"></output>';$(id).querySelector('figure').after(d);return d}
+function out(id,s){$(id+'Out').textContent=s}
+
+demo('life','Draw a pattern, then press Run','<small>Runs stop at generation 100 or when the grid is empty.</small><small>Tap to toggle a cell or use the arrow keys and space bar on the grid. After four steps the glider shifts down and right.</small><canvas id="colony" width="240" height="240" tabindex="0" aria-label="Cell grid. Click cells or move with arrows and toggle with Space."></canvas><button id="stepRun">Run</button><button id="single">Step</button><button id="bounce">Glider</button><button id="random">Seed 100</button><button id="lifeClear">Clear</button>')
+const lifeLimit=100;
+let initialGrid=[],cells=Array(400).fill(0),generation=0,cell=189,cg=ctx('colony',240,240)
+function lifeDraw(){for(let i=0;i<400;i++){let x=i%20*12,y=floor(i/20)*12;box(cg,x,y,11,11,cells[i]?'#81f4bf':'#213955');if(i===cell&&document.activeElement===$('colony'))box(cg,x+3,y+3,6,6,'#ffc879')}
+if(generation===0)initialGrid=cells.slice();
+ const finished=generation>=lifeLimit;
+ $('single').disabled=finished;
+ $('stepRun').textContent=finished?'Replay':lifeTimer?'Pause':'Run';
+ out('life','Generation '+generation+' · '+cells.reduce((a,b)=>a+b,0)+' live cells'+(finished?' · Finished':''))}
+function updateLife(){
+ if(generation>=lifeLimit){stopDemo();return}
+ cells=cells.map((x,i)=>{let m=0;for(let q=-1;q<=1;q++)for(let w=-1;w<=1;w++)if((q||w)&&i%20+q>=0&&i%20+q<20)m+=cells[i+w*20+q]||0;return (m===3||m===2&&x)?1:0})
+ generation++;if(generation>=lifeLimit||!cells.some(Boolean))stopDemo();lifeDraw()}
+$('stepRun').onclick=()=>{
+ if(lifeTimer){stopDemo();return}
+ if(generation>=lifeLimit){cells=initialGrid.slice();generation=0}
+ if(!cells.some(Boolean)){lifeDraw();out('life','Draw a pattern or choose a seed first.');return}
+ lifeTimer=setInterval(updateLife,185);lifeDraw()
+}
+function toggleLifeCell(){
+ if(generation>=lifeLimit){stopDemo();generation=0}
+ cells[cell]^=1
+}
+$('single').onclick=()=>{stopDemo();updateLife()};function cellSeed(v){stopDemo();generation=0;cells.fill(0);if(v===1)for(let k of [168,189,207,208,209])cells[k]=1;
+ if(v===2)for(let j=0;j<100;){let i=floor(rnd(400));if(!cells[i]){cells[i]=1;j++}}lifeDraw()}
+$('bounce').onclick=()=>cellSeed(1);$('random').onclick=()=>cellSeed(2);$('lifeClear').onclick=()=>cellSeed(0)
+$('colony').onclick=e=>{let r=e.target.getBoundingClientRect();cell=clamp(floor((e.clientX-r.left)/r.width*20),0,19)+20*clamp(floor((e.clientY-r.top)/r.height*20),0,19);toggleLifeCell();lifeDraw()};$('colony').onkeydown=e=>{let k={ArrowLeft:-1,ArrowRight:1,ArrowUp:-20,ArrowDown:20,Space:0}[e.code];if(k===undefined)return;e.preventDefault();if(!((k===1&&cell%20===19)||(k===-1&&cell%20===0)||cell+k<0||cell+k>=400))cell+=k;if(!k)toggleLifeCell();lifeDraw()};cellSeed(1)
+
+})();
+</script>
+</body></html>
